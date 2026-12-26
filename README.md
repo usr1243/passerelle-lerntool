@@ -1,43 +1,47 @@
-# 🌱 Passerelle Lerntool
+# Passerelle Lerntool
 
-**Für die Schweizer Passerelle-Prüfung muss man in kurzer Zeit viel Stoff über mehrere Fächer bewältigen — meist verstreut über fünf Apps und Zettel. Dieses Tool bringt alles zusammen: Stoff-Planung, Karteikarten mit Spaced Repetition, Pomodoro und einen KI-Lernassistenten. Kein Login, läuft offline.**
-_The Swiss "Passerelle" exam means covering a lot of material across several subjects fast — usually scattered across five apps and paper notes. This tool brings it all together: study planning, spaced-repetition flashcards, Pomodoro and an AI study assistant. No login, works offline._
+Planen, üben und wiederholen für die Schweizer Passerelle-Prüfung, alles auf einer Seite. Kostenlos und ohne Konto nutzbar.
 
-![Screenshot](docs/screenshot.png)
+_Plan, practise and revise for the Swiss Passerelle exam on one page. Free, and you do not need an account._
 
-**Live:** https://usr1243.github.io/passerelle-lerntool/passerelle_lerntool.html
+![Startseite des Lerntools mit erfundenem Namen und Datum](docs/screenshot.png)
 
----
+Ausprobieren / try it: [usr1243.github.io/passerelle-lerntool](https://usr1243.github.io/passerelle-lerntool/)
 
-## 🇩🇪 Deutsch
+## Deutsch
 
-### Das Problem
-Für die Passerelle (die Ergänzungsprüfung, die Berufsmaturanden den Zugang zur Uni öffnet) muss man in kurzer Zeit sehr viel Stoff in mehreren Fächern bewältigen. Generische Lern-Apps kennen weder die Fächer noch den Prüfungsdruck, und der Lernalltag verteilt sich auf Kalender, Karteikarten-App, Timer und lose Zusammenfassungen.
+### Problem
 
-### Die Lösung
-Ein Lernwerkzeug speziell für die Passerelle, das den Lernalltag an einem Ort begleitet: Countdown bis zur Prüfung, Tagesplan, Karteikarten mit **Spaced Repetition (SM-2)**, Pomodoro-Timer, Fortschritts-Rückblick und ein KI-Assistent, der aus eigenem Stoff Zusammenfassungen, Karteikarten und Quizfragen generiert. Motiviert statt zu überfordern und ohne Hürde: kein Konto, sofort startklar, auch offline als PWA.
+Mit der Passerelle kommt man nach der Berufs- oder Fachmaturität an die Universität. Dafür lernt man in kurzer Zeit viel Stoff in mehreren Fächern. Der Plan steht dann im Kalender, die Karten sind in einer App, die Zusammenfassungen irgendwo auf dem Laptop.
 
-### Wie funktioniert es?
-- **Frontend:** Single-File-Web-App (Vanilla JS) als **PWA** — installierbar, offline nutzbar, Daten lokal.
-- **Spaced Repetition:** SM-2-Algorithmus plant Wiederholungen je Karte.
-- **KI-Assistent:** ein **Cloudflare Worker als Proxy** zur Groq-API generiert Zusammenfassungen / Karteikarten / Quiz. Der API-Key liegt ausschließlich als Server-Secret (`wrangler secret`), nie im Client.
-- **Härtung:** Rate-Limiting und Origin-Check im Worker.
+### Lösung
 
-## 🇬🇧 English
+Das Lerntool bringt das zusammen. Es zählt die Tage bis zur Prüfung, macht daraus einen Plan für heute und legt Karteikarten dann wieder vor, wenn man sie zu vergessen beginnt. Aus eigenen Notizen erstellt eine KI auf Wunsch Zusammenfassungen, Karten und Quizfragen.
 
-### The problem
-The Passerelle (the supplementary exam that lets vocational-baccalaureate holders enter university) means covering a lot of material across several subjects in little time. Generic study apps know neither the subjects nor the exam pressure, and daily studying ends up spread across a calendar, a flashcard app, a timer and loose summaries.
+Man kann sofort anfangen. Alles wird im Browser gespeichert und geht auch ohne Internet. Wer auf mehreren Geräten lernt, kann sich mit einem Link per E-Mail anmelden, dann gleichen sich die Geräte ab.
 
-### The solution
-A study tool built specifically for the Passerelle that supports daily studying in one place: a countdown to the exam, a daily plan, flashcards with **spaced repetition (SM-2)**, a Pomodoro timer, a progress review, and an AI assistant that turns your own material into summaries, flashcards and quiz questions. It motivates rather than overwhelms and works with zero friction — no account, instantly ready, offline-capable as a PWA.
+### Wie es gebaut ist
 
-### How it works
-- **Frontend:** single-file web app (vanilla JS) as a **PWA** — installable, offline, data stored locally.
-- **Spaced repetition:** an SM-2 algorithm schedules per-card reviews.
-- **AI assistant:** a **Cloudflare Worker proxy** to the Groq API generates summaries / flashcards / quizzes. The API key lives only as a server secret (`wrangler secret`), never in the client.
-- **Hardening:** rate limiting and origin checks in the Worker.
+- Die App ist eine einzelne HTML-Datei ohne Framework und lässt sich auf den Startbildschirm legen.
+- Wann eine Karte wiederkommt, berechnet das Verfahren SM-2.
+- Anfragen an die KI laufen über einen eigenen kleinen Server (Cloudflare Worker), der den Schlüssel verwahrt und die Zahl der Anfragen begrenzt.
+- Für die freiwillige Anmeldung und den Abgleich ist Supabase zuständig.
 
----
+## English
 
-## Tech
-`Vanilla JS / PWA` · `Cloudflare Workers` · `Groq API` · `SM-2 Spaced Repetition` · `GitHub Pages`
+### Problem
+
+The Passerelle exam lets people with a vocational or specialised baccalaureate go to university. You study a lot of material in several subjects in little time. The plan ends up in a calendar, the flashcards in an app and the summaries somewhere on a laptop.
+
+### Solution
+
+The study tool puts these in one place. It counts the days to the exam, turns them into a plan for today and brings flashcards back when you are about to forget them. If you like, an AI model makes summaries, cards and quiz questions from your own notes.
+
+You can start right away. Everything is stored in your browser and works offline. If you study on several devices, you can sign in with a link sent by email, and the devices stay in sync.
+
+### How it is built
+
+- The app is a single HTML file without a framework. You can add it to your home screen.
+- The SM-2 method decides when a card comes back.
+- AI requests go through a small server of my own (Cloudflare Worker), which keeps the key and limits the number of requests.
+- Supabase handles the optional sign-in and the sync.
