@@ -2306,9 +2306,7 @@ Inhalte anpassen (ohne Programmierkenntnisse):
       <div class="gl-label">Kontakt</div>
       <div class="gl-h2">Feedback, Ideen, Fragen?</div>
       <p class="gl-p">Dieses Tool ist kostenlos und wird laufend verbessert. Feedback, Feature-Ideen oder Fehler — schreib einfach eine Mail.</p>
-      <a href="mailto:adresse-entfernt@example.com?subject=Passerelle Lerntool – Feedback" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:0.5em;text-decoration:none;">
-        ✉️ Feedback einreichen
-      </a>
+      <button type="button" class="btn btn-primary" onclick="zeigeAdresse(this)" style="display:inline-flex;align-items:center;gap:0.5em;">✉️ Adresse zeigen</button>
     </div>
 
     <!-- Credits -->
@@ -4559,6 +4557,19 @@ function switchTipsTab(tab) {
 // NOTFALL-OVERLAY
 // ============================================================
 let breathIv = null, breathTimeout = null, walkIv = null;
+
+// Die Mailadresse steht absichtlich nirgends lesbar im Code, sonst sammeln Spam-Programme sie ein. Erst der Klick setzt sie zusammen.
+const KONTAKT_CODE = [33, 17, 96, 72, 40, 3, 50, 42, 9, 24, 18, 127, 78, 37, 5, 40, 64, 47, 48];
+function zeigeAdresse(knopf) {
+  const adresse = String.fromCharCode(...KONTAKT_CODE.map((c, i) => c ^ (i * 29 + 83 & 127)));
+  const link = document.createElement('a');
+  link.className = knopf.className;
+  link.style.cssText = knopf.style.cssText + 'text-decoration:none;overflow-wrap:anywhere;';
+  link.href = `mailto:${adresse}?subject=${encodeURIComponent('Passerelle Lerntool – Feedback')}`;
+  link.textContent = `✉️ ${adresse}`;
+  knopf.replaceWith(link);
+  link.focus();
+}
 
 function showEmergency() {
   document.getElementById('emergencyOverlay').classList.remove('hidden');
